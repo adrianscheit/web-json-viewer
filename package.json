@@ -5,11 +5,11 @@
     "description": "Inspect large JSON files in the browser. Everything is processed locally.",
     "packageManager": "bun@1.5.0",
     "scripts": {
-        "build": "bun build src/app.ts --outfile pages/app.js --target browser --format iife",
+        "build": "bun build index.html --outdir pages --minify --chunk-naming \"[name].[ext]\" --asset-naming \"[name].[ext]\"",
         "check": "tsc -p tsconfig.json",
         "test": "bun run build && bun test",
-        "watch": "bun build src/app.ts --outfile pages/app.js --target browser --format iife --watch",
-        "serve": "bun scripts/serve.ts"
+        "watch": "bun build index.html --outdir pages --minify --chunk-naming \"[name].[ext]\" --asset-naming \"[name].[ext]\" --watch",
+        "serve": "bun run build && bun scripts/serve.ts"
     },
     "devDependencies": {
         "@types/bun": "^1.5.0",

@@ -10,7 +10,14 @@ interface FakeFile {
     text(): Promise<string>;
 }
 
-const compiledScript = readFileSync(new URL('../pages/app.js', import.meta.url), 'utf8');
+const builtHtml = readFileSync(new URL('../pages/index.html', import.meta.url), 'utf8');
+const scriptPath = builtHtml.match(/<script[^>]+src="([^"]+)"/)?.[1];
+if (!scriptPath) throw new Error('Built pages/index.html has no script tag');
+
+const compiledScript = readFileSync(
+    new URL(`../pages/${scriptPath.replace(/^\.\//, '')}`, import.meta.url),
+    'utf8'
+);
 
 const fakeFile = (name: string, text: string, options: { size?: number; error?: Error } = {}): FakeFile => ({
     name,
