@@ -1,0 +1,18 @@
+{
+    "name": "web-json-viewer",
+    "version": "1.0.0",
+    "private": true,
+    "description": "Inspect large JSON files in the browser. Everything is processed locally.",
+    "packageManager": "bun@1.5.0",
+    "scripts": {
+        "build": "bun build src/app.ts --outfile pages/app.js --target browser --format iife",
+        "check": "tsc -p tsconfig.json",
+        "test": "bun run build && bun test",
+        "watch": "bun build src/app.ts --outfile pages/app.js --target browser --format iife --watch",
+        "serve": "bun scripts/serve.ts"
+    },
+    "devDependencies": {
+        "@types/bun": "^1.5.0",
+        "typescript": "^7.1.2"
+    }
+}

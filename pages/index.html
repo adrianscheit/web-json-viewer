@@ -1,61 +1,46 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 
 <head>
-    <link rel="icon" href="data:;base64,iVBORw0KGgo=" />
-    <meta name="description" content="GitHub pages with JSON files review tool" />
     <meta charset="utf-8" />
-    <title>JSON review tool</title>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="author" content="" />
-    <style> </style>
+    <meta http-equiv="Content-Security-Policy"
+        content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'" />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="description" content="Inspect large JSON files in your browser. Everything is processed locally." />
+    <title>Web JSON viewer</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="styles.css" />
 </head>
 
 <body>
-    <p>
-        Cookie disclaimer:
-        This page does not use cookies.
-        This page does not save any user data.
-        This page is not any comercial page.
-        Source code is avaliable here: https://github.com/adrianscheit/web-json-viewer
-    </p>
-    <h1>WEB JSON viewer</h1>
-    <ul>
-        <li>All data are processed in the browser</li>
-        <li>The results are shown in the browser Console, to open it right click and click on "Inspect" and then on
-            "Console" tab</li>
-    </ul>
-    <form>
-        <label>Select a JSON file: <input type="file" required accept=".json" /></label>
-    </form>
-    <p id="status">Status: </p>
+    <main>
+        <header>
+            <h1>Web JSON viewer</h1>
+            <p class="lead">Open large JSON files in the browser &mdash; nothing leaves your device.</p>
+        </header>
 
-    <script>
-        let result;
-        const statusText = document.getElementById('status').appendChild(document.createTextNode(''));
+        <section class="card" aria-labelledby="load-heading">
+            <h2 id="load-heading">Load a JSON file</h2>
+            <label class="file-picker" for="file-input">
+                <span>Choose a JSON file, or drop it here</span>
+                <input id="file-input" name="file" type="file" accept=".json,application/json" />
+            </label>
+            <p id="status" class="status" role="status" aria-live="polite">No file loaded.</p>
+            <p class="hint">
+                Parsed data is available in the browser console as <code>result</code>.
+                Right-click the page and choose <em>Inspect</em>, then open the <em>Console</em> tab
+                (or press <kbd>F12</kbd>).
+            </p>
+        </section>
 
-        const setStatus = async (v) => {
-            console.log(v);
-            statusText.nodeValue = v;
-            await new Promise((resolve) => setTimeout(resolve, 20))
-        };
-
-        document.querySelector('input[type=file]').addEventListener('input', async (event) => {
-            const files = event.target.files;
-            if (files.length === 1) {
-                setStatus(`Reading a text file of ${files[0].size}B...`);
-                const reader = new FileReader();
-                reader.onload = () => {
-                    result = JSON.parse(reader.result);
-                    console.log(result);
-                    setStatus('All the data are loaded in the console and are avaliable in `result` global variable');
-                };
-                reader.onerror = (e) => setStatus('Error occured: ' + e);
-                reader.readAsText(files[0]);
-            }
-        });
-
-    </script>
+        <footer>
+            <p>No cookies, no uploads, no tracking. Source code is available on
+                <a href="https://github.com/adrianscheit/web-json-viewer" rel="noopener noreferrer">GitHub</a>.</p>
+        </footer>
+    </main>
+    <script src="app.js"></script>
 </body>
 
 </html>
